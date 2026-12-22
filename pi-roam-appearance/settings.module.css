@@ -1,0 +1,136 @@
+.settings {
+  container-type: inline-size;
+  max-inline-size: var(--semantic-dimension-size-max-width-content-medium);
+  padding-block: .75rem;
+  color: var(--semantic-color-text-primary);
+}
+
+.themes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+
+.themes legend, .settings h3, .field label {
+  padding: 0;
+  color: var(--semantic-color-text-primary);
+  font: inherit;
+  font-weight: 600;
+}
+
+.settings h3 { padding-block: 1rem 0; margin: 0; }
+.themes legend { margin-block-end: .625rem; }
+.option, .system { cursor: pointer; }
+.system { grid-column: 1 / -1; }
+.option {
+  border: 1px solid var(--semantic-color-border-secondary);
+  border-radius: .5rem;
+  overflow: hidden;
+}
+.option:hover { border-color: var(--semantic-color-border-primary); }
+.option:has(:checked) {
+  border-color: var(--semantic-color-text-link);
+  box-shadow: 0 0 0 1px var(--semantic-color-text-link);
+}
+
+/* A tiny editor with its own scheme, even while the surrounding page switches. */
+.preview {
+  display: flex;
+  align-items: center;
+  gap: 6%;
+  height: 4rem;
+  background: var(--semantic-color-background-canvas);
+  color: var(--semantic-color-text-code);
+  border-bottom: 1px solid var(--semantic-color-border-secondary);
+  font: var(--semantic-typography-code-secondary);
+  font-family: ui-monospace, Menlo, monospace;
+  white-space: nowrap;
+}
+.preview::before {
+  content: "";
+  width: 18%;
+  height: 100%;
+  background: var(--semantic-color-background-surface);
+  border-inline-end: 1px solid var(--semantic-color-border-secondary);
+}
+.preview b { color: var(--semantic-color-text-code-keyword); }
+.preview i { color: var(--semantic-color-text-code-number); font-style: normal; }
+.caption {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2rem;
+}
+.option .caption { padding: .5rem .75rem; }
+.caption input { margin: 0; accent-color: var(--semantic-color-text-link); }
+.help, .sample {
+  color: var(--semantic-color-text-secondary);
+  font: var(--semantic-typography-ui-secondary);
+  margin: .25rem 0;
+}
+.field {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: .5rem;
+  align-items: center;
+  padding-block: .625rem;
+}
+.field + .field { border-top: 1px solid var(--semantic-color-border-secondary); }
+.field input {
+  width: 100%;
+  min-width: 0;
+  padding: .45rem .625rem;
+  border: 1px solid var(--semantic-color-border-secondary);
+  border-radius: .375rem;
+  background: var(--semantic-color-background-canvas);
+  color: inherit;
+  font: inherit;
+}
+.field input::placeholder { color: var(--semantic-color-text-secondary); }
+.settings input:focus-visible {
+  outline: 2px solid var(--semantic-color-focus-ring);
+  outline-offset: 2px;
+}
+.failure { grid-column: 1 / -1; }
+@container (max-width: 28rem) {
+  .field { grid-template-columns: 1fr; }
+  .field input { font-size: max(16px, 1em); }
+  .preview { font-size: clamp(.65rem, 4cqi, .875rem); justify-content: center; }
+  .preview::before { display: none; }
+  .option .caption { padding: .5rem; gap: .375rem; font: var(--semantic-typography-ui-secondary); }
+}
+@container (max-width: 17rem) {
+  .themes { grid-template-columns: 1fr; }
+}
+
+.resolved { color: var(--semantic-color-text-secondary); font: var(--semantic-typography-ui-secondary); }
+.dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  .light { display: none; }
+  .dark { display: inline; }
+}
+.picker { position: relative; min-inline-size: 0; }
+.choices {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  inset-block-start: calc(100% + .375rem);
+  max-block-size: min(11rem, 32dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: .25rem;
+  background: var(--semantic-color-background-canvas);
+  border: 1px solid var(--semantic-color-border-secondary);
+  border-radius: .5rem;
+  box-shadow: 0 .4rem 1rem #01040926;
+}
+.choices[data-above="true"] { inset-block: auto calc(100% + .375rem); }
+.choices > div { padding: .5rem; overflow-wrap: anywhere; border-radius: .25rem; }
+.choices [role="option"] { cursor: pointer; }
+.choices [role="option"]:hover { background: var(--semantic-color-background-fill-secondary); }
+.choices [aria-selected="true"] { background: var(--semantic-color-background-fill-secondary-information); }
+.choices [role="status"] { font: var(--semantic-typography-ui-secondary); color: var(--semantic-color-text-secondary); }

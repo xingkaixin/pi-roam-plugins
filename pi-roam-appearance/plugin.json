@@ -1,0 +1,7 @@
+{
+  "name": "xingkaixin.appearance",
+  "title": "Theme & Fonts",
+  "version": "0.1.0",
+  "description": "GitHub Light and Dark with personal fonts for the interface, Markdown and code, and terminals.",
+  "requires": ["pi.chrome", "pi.preferences"]
+}

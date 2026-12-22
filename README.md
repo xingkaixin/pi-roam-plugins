@@ -10,6 +10,10 @@ When typing `roam` with Chinese Pinyin active, pressing Enter should commit the 
 
 Interactive charts, calculators, comparisons and checklists right in the conversation. Controls respond locally and save selections in the session without another model call. Pi can revise the original card, add diagrams and plot functions.
 
+## [Theme & Fonts](./pi-roam-appearance/) · `xingkaixin.appearance`
+
+GitHub Light and GitHub Dark, with Pi Roam’s Follow system option. Choose separate fonts for the interface, Markdown and code, and terminals under **your avatar → Theme & fonts**.
+
 ## Install
 
 ### In the app (no CLI required)
@@ -41,6 +45,8 @@ The GitHub source above follows the default branch. Check for updates in Plugins
 
 **[Intelligent UI](./pi-roam-intelligent-ui/README.md)** 让 Pi 能在回答中显示可操作的图表、计算器、对比表和清单。滑块和选项在本地联动，选择保存在当前会话中，无需再次调用模型。Pi 可以在原卡片上补充示意图和函数曲线。
 
+**[Theme & Fonts](./pi-roam-appearance/README.md)** 提供 GitHub Light 和 GitHub Dark 配色，支持跟随系统。点击**个人头像 → 主题与字体**，分别设置界面、内容（Markdown 和代码）及终端字体。
+
 ### 应用内安装（无需命令行）
 
 1. 用 Pi 所有者账号打开 **Plugins → Add plugin**。
@@ -60,7 +66,7 @@ pi-roam plugin install git:github.com/xingkaixin/pi-roam-plugins
 
 ### 版本与更新
 
-两个插件从 **v0.1.0** 起独立维护版本。发布时只需同步更新有改动的插件目录下 `plugin.json` 和 `package.json` 的 `version` 字段。Git 标签标记整个仓库的发布快照。
+各插件从 **v0.1.0** 起独立维护版本。发布时只需同步更新有改动的插件目录下 `plugin.json` 和 `package.json` 的 `version` 字段。Git 标签标记整个仓库的发布快照。
 
 上述 GitHub 安装方式跟踪默认分支。推送后在 Plugins 中检查更新并更新该来源即可，不需要逐个重装插件。
 

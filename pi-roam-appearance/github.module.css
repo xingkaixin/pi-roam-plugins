@@ -1,0 +1,114 @@
+/* Pi owns the color scheme (including system changes). Override semantic tokens
+   at their definition site so derived tokens and font shorthands follow too. */
+html:root.github {
+  --semantic-font-family-ui: var(--xk-ui);
+  --semantic-font-family-prose: var(--xk-prose);
+  --semantic-font-family-code: var(--xk-code);
+
+  --semantic-color-background-canvas: light-dark(#ffffff, #0d1117);
+  --semantic-color-background-surface: light-dark(#f6f8fa, #151b23);
+  --semantic-color-background-activity: light-dark(#818b981f, #656c7633);
+  --semantic-color-border-primary: light-dark(#818b98, #6e7681);
+  --semantic-color-border-secondary: light-dark(#d1d9e0, #3d444d);
+  --semantic-color-border-edge: light-dark(#d1d9e0b3, #3d444db3);
+  --semantic-color-text-primary: light-dark(#1f2328, #f0f6fc);
+  --semantic-color-text-secondary: light-dark(#59636e, #9198a1);
+  --semantic-color-text-link: light-dark(#0969da, #4493f8);
+  --semantic-color-text-information: var(--semantic-color-text-link);
+  --semantic-color-text-positive: light-dark(#1a7f37, #3fb950);
+  --semantic-color-text-negative: light-dark(#d1242f, #ff7b72);
+  --semantic-color-text-warning: light-dark(#9a6700, #d29922);
+  --semantic-color-text-on-secondary-fill: var(--semantic-color-text-primary);
+  --semantic-color-text-on-secondary-fill-information: var(--semantic-color-text-information);
+  --semantic-color-text-on-secondary-fill-positive: var(--semantic-color-text-positive);
+  --semantic-color-text-on-secondary-fill-negative: var(--semantic-color-text-negative);
+  --semantic-color-text-on-secondary-fill-warning: var(--semantic-color-text-warning);
+  --semantic-color-border-information: var(--semantic-color-text-link);
+  --semantic-color-border-positive: var(--semantic-color-text-positive);
+  --semantic-color-border-negative: var(--semantic-color-text-negative);
+  --semantic-color-border-warning: var(--semantic-color-text-warning);
+  --semantic-color-focus-ring: var(--semantic-color-text-link);
+  --semantic-color-focus-halo: light-dark(#0969da40, #4493f840);
+
+  --semantic-color-background-fill-ghost-hover: light-dark(#0969da14, #388bfd1a);
+  --semantic-color-background-fill-ghost-active: light-dark(#0969da24, #388bfd33);
+  --semantic-color-background-fill-ghost-neutral-hover: light-dark(#818b981a, #656c7633);
+  --semantic-color-background-fill-ghost-neutral-active: light-dark(#818b9833, #656c7655);
+  --semantic-color-background-fill-secondary: light-dark(#eff2f5, #212830);
+  --semantic-color-background-fill-secondary-hover: light-dark(#e6eaef, #262c36);
+  --semantic-color-background-fill-secondary-active: light-dark(#d1d9e0, #333b46);
+  --semantic-color-background-fill-secondary-information: light-dark(#ddf4ff, #388bfd26);
+  --semantic-color-background-fill-secondary-positive: light-dark(#dafbe1, #2ea04326);
+  --semantic-color-background-fill-secondary-negative: light-dark(#ffebe9, #f8514926);
+  --semantic-color-background-fill-secondary-warning: light-dark(#fff8c5, #bb800926);
+
+  --semantic-color-text-on-primary-fill: #ffffff;
+  --semantic-color-icon-on-primary-fill: #ffffff;
+  --semantic-color-icon-on-selected-fill: #ffffff;
+  --semantic-color-background-fill-primary: light-dark(#0969da, #1f6feb);
+  --semantic-color-background-fill-primary-hover: light-dark(#0860ca, #1a63d5);
+  --semantic-color-background-fill-primary-active: light-dark(#0757ba, #185ac2);
+  --semantic-color-background-fill-primary-information: var(--semantic-color-background-fill-primary);
+  --semantic-color-background-fill-primary-information-hover: var(--semantic-color-background-fill-primary-hover);
+  --semantic-color-background-fill-primary-information-active: var(--semantic-color-background-fill-primary-active);
+  --semantic-color-background-fill-selected: var(--semantic-color-background-fill-primary);
+  --semantic-color-background-fill-selected-hover: var(--semantic-color-background-fill-primary-hover);
+  --semantic-color-background-fill-selected-active: var(--semantic-color-background-fill-primary-active);
+  --semantic-color-background-fill-primary-positive: light-dark(#1f883d, #238636);
+  --semantic-color-background-fill-primary-negative: light-dark(#cf222e, #da3633);
+
+  --semantic-color-text-code: var(--semantic-color-text-primary);
+  --semantic-color-text-code-comment: var(--semantic-color-text-secondary);
+  --semantic-color-text-code-function: light-dark(#6639ba, #d2a8ff);
+  --semantic-color-text-code-keyword: light-dark(#cf222e, #ff7b72);
+  --semantic-color-text-code-number: light-dark(#0550ae, #79c0ff);
+  --semantic-color-text-code-punctuation: var(--semantic-color-text-primary);
+  --semantic-color-text-code-string: light-dark(#0a3069, #a5d6ff);
+  --semantic-color-text-code-type: light-dark(#953800, #ffa657);
+  --semantic-color-text-code-variable: var(--semantic-color-text-code-type);
+}
+
+/* Messages and review comments rebind prose to the UI font locally. */
+.github [data-text-context="prose"],
+.github [data-transcript-user] > div:first-child {
+  --semantic-typography-prose-primary-font-family: var(--xk-prose);
+  --semantic-typography-prose-secondary-font-family: var(--xk-prose);
+  font-family: var(--xk-prose);
+}
+
+/* Plain snippets outside Pi's token-based code components. */
+.github :where(pre, code, samp) {
+  font-family: var(--xk-code);
+}
+
+/* The terminal's size probe and actual screen use the same shorthand. Rebuild
+   it here: the inherited one has already resolved the content font at :root. */
+.github [data-terminals-pane] {
+  --semantic-typography-code-secondary: var(--semantic-typography-code-secondary-font-weight)
+    var(--semantic-typography-code-secondary-font-size)/var(--semantic-typography-code-secondary-line-height)
+    var(--xk-terminal);
+}
+.github [data-terminal-screen], .github [data-terminal-input] {
+  font-family: var(--xk-terminal);
+}
+/* A small trailing gutter tracks cell width. Pi's ResizeObserver remeasures
+   open screens when the font changes even if the pane width stays fixed. */
+.github [data-terminal-screen] {
+  padding-inline-end: .5ch;
+}
+.github [data-watching] > [data-terminal-screen] {
+  padding-inline-end: 0;
+  inline-size: calc(var(--term-cols) * var(--cell-width) + .5ch);
+}
+
+/* Pi removes data-color-scheme in System mode. Resolve to one scheme even
+   on light devices instead of leaving light-dark() a choice of two. */
+html:root.github:not([data-color-scheme]), html:root.github[data-color-scheme="light"] {
+  color-scheme: only light;
+}
+html:root.github[data-color-scheme="dark"] {
+  color-scheme: only dark;
+}
+@media (prefers-color-scheme: dark) {
+  html:root.github:not([data-color-scheme]) { color-scheme: only dark; }
+}
