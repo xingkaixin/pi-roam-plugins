@@ -2,7 +2,7 @@
   "name": "pi-roam-plugins",
   "private": true,
   "license": "MIT",
-  "workspaces": ["pi-roam-ime-fix", "pi-roam-intelligent-ui", "pi-roam-appearance"],
-  "chord": { "plugins": ["pi-roam-ime-fix", "pi-roam-intelligent-ui", "pi-roam-appearance"] },
+  "workspaces": ["pi-roam-ime-fix", "pi-roam-intelligent-ui", "pi-roam-appearance", "pi-roam-t3-thread"],
+  "chord": { "plugins": ["pi-roam-ime-fix", "pi-roam-intelligent-ui", "pi-roam-appearance", "pi-roam-t3-thread"] },
   "scripts": { "test": "npm test --workspaces" }
 }

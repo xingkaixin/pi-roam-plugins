@@ -14,6 +14,10 @@ Interactive charts, calculators, comparisons and checklists right in the convers
 
 GitHub Light and GitHub Dark, with Pi Roam’s Follow system option. Choose separate fonts for the interface, Markdown and code, and terminals under **your avatar → Theme & fonts**.
 
+## [T3 Thread](./pi-roam-t3-thread/) · `xingkaixin.t3-thread`
+
+Switch between a cross-project session inbox and the native project tree. Pin, snooze, settle or restore sessions, and see links to their GitHub pull requests.
+
 ## Install
 
 ### In the app (no CLI required)
@@ -46,6 +50,8 @@ The GitHub source above follows the default branch. Check for updates in Plugins
 **[Intelligent UI](./pi-roam-intelligent-ui/README.md)** 让 Pi 能在回答中显示可操作的图表、计算器、对比表和清单。滑块和选项在本地联动，选择保存在当前会话中，无需再次调用模型。Pi 可以在原卡片上补充示意图和函数曲线。
 
 **[Theme & Fonts](./pi-roam-appearance/README.md)** 提供 GitHub Light 和 GitHub Dark 配色，支持跟随系统。点击**个人头像 → 主题与字体**，分别设置界面、内容（Markdown 和代码）及终端字体。
+
+**[T3 Thread](./pi-roam-t3-thread/README.md)** 在侧栏切换「会话」和「项目」，跨项目查看待处理、进行中和已置顶的会话。支持定时唤醒、标记完成、归档恢复和 GitHub PR 链接。
 
 ### 应用内安装（无需命令行）
 
