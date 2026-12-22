@@ -1,0 +1,6 @@
+{
+  "name": "xingkaixin.ime-fix",
+  "title": "IME Fix",
+  "version": "0.1.0",
+  "description": "Keep the Enter that commits IME text from sending a Pi Roam message in WebKit."
+}
