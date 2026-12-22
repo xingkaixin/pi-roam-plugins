@@ -8,7 +8,16 @@ When typing `roam` with Chinese Pinyin active, pressing Enter should commit the 
 
 ## Install
 
-In Pi Roam, open **Plugins → Add plugin** and paste `https://github.com/xingkaixin/pi-roam-plugins`, or run:
+### In the app (no CLI required)
+
+1. As the Pi owner, open **Plugins → Add plugin**.
+2. Paste `https://github.com/xingkaixin/pi-roam-plugins` and click **Look up**.
+3. Verify the source and `xingkaixin.ime-fix` in the preview, then click **Install**.
+4. Under **Yours**, check that **IME Fix** is on.
+
+### From the CLI
+
+If `pi-roam` is available in your terminal, run the following and confirm the installation:
 
 ```sh
 pi-roam plugin install git:github.com/xingkaixin/pi-roam-plugins
@@ -22,7 +31,22 @@ See [IME Fix](./pi-roam-ime-fix/README.md) for compatibility, implementation det
 
 **IME Fix** 修复了在 Pi Roam 的 macOS 客户端使用中文拼音输入法时，按回车确认英文原文却误发消息的问题。例如输入 `roam`，第一次回车让英文上屏，第二次回车才发送。
 
-在 Pi Roam 的 **Plugins → Add plugin** 中粘贴 `https://github.com/xingkaixin/pi-roam-plugins`，或执行上面的安装命令。每个 Pi Roam 实例只需安装一次，无需另装浏览器扩展。可在插件管理页面停用 **IME Fix**。
+### 应用内安装（无需命令行）
+
+1. 用 Pi 所有者账号打开 **Plugins → Add plugin**。
+2. 粘贴 `https://github.com/xingkaixin/pi-roam-plugins`，点击 **Look up** 预览。
+3. 核对仓库来源和插件名 `xingkaixin.ime-fix`，点击 **Install**。
+4. 在 **Yours** 分组下确认 **IME Fix** 已开启。
+
+### 命令行安装
+
+如果终端已能运行 `pi-roam`，也可以执行以下命令并确认安装：
+
+```sh
+pi-roam plugin install git:github.com/xingkaixin/pi-roam-plugins
+```
+
+两种方式任选其一。每个 Pi Roam 实例只需安装一次，无需另装浏览器扩展。可在插件管理页面停用 **IME Fix**。
 
 ## Development
 
